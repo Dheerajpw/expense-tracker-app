@@ -10,19 +10,19 @@ const {
 const router = express.Router();
 
 
-// Create Expense
+// CREATE
 router.post("/", createExpense);
 
 
-// Get All Expenses
+// GET ALL
 router.get("/", getExpenses);
 
 
-// Delete Expense
+// DELETE
 router.delete("/:id", deleteExpense);
 
 
-// Update Expense
+// UPDATE
 router.put("/:id", updateExpense);
 
 

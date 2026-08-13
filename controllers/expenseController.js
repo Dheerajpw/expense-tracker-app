@@ -6,7 +6,20 @@ const Expense = require("../Expense");
 
 const createExpense = async (req, res) => {
     try {
-        const expense = await Expense.create(req.body);
+
+        const {
+            amount,
+            description,
+            category,
+            date
+        } = req.body;
+
+        const expense = await Expense.create({
+            amount,
+            description,
+            category,
+            date
+        });
 
         res.status(201).json({
             message: "Expense created successfully",
@@ -14,6 +27,9 @@ const createExpense = async (req, res) => {
         });
 
     } catch (error) {
+
+        console.log("CREATE ERROR:", error);
+
         res.status(500).json({
             message: "Failed to create expense",
             error: error.message
@@ -28,11 +44,17 @@ const createExpense = async (req, res) => {
 
 const getExpenses = async (req, res) => {
     try {
-        const expenses = await Expense.findAll();
+
+        const expenses = await Expense.findAll({
+            order: [["id", "DESC"]]
+        });
 
         res.status(200).json(expenses);
 
     } catch (error) {
+
+        console.log("GET ERROR:", error);
+
         res.status(500).json({
             message: "Failed to fetch expenses",
             error: error.message
@@ -47,13 +69,17 @@ const getExpenses = async (req, res) => {
 
 const deleteExpense = async (req, res) => {
     try {
+
         const { id } = req.params;
 
         const deleted = await Expense.destroy({
-            where: { id }
+            where: {
+                id: id
+            }
         });
 
         if (!deleted) {
+
             return res.status(404).json({
                 message: "Expense not found"
             });
@@ -64,6 +90,9 @@ const deleteExpense = async (req, res) => {
         });
 
     } catch (error) {
+
+        console.log("DELETE ERROR:", error);
+
         res.status(500).json({
             message: "Failed to delete expense",
             error: error.message
@@ -78,16 +107,32 @@ const deleteExpense = async (req, res) => {
 
 const updateExpense = async (req, res) => {
     try {
+
         const { id } = req.params;
 
+        const {
+            amount,
+            description,
+            category,
+            date
+        } = req.body;
+
         const [updated] = await Expense.update(
-            req.body,
             {
-                where: { id }
+                amount,
+                description,
+                category,
+                date
+            },
+            {
+                where: {
+                    id: id
+                }
             }
         );
 
         if (!updated) {
+
             return res.status(404).json({
                 message: "Expense not found"
             });
@@ -101,6 +146,9 @@ const updateExpense = async (req, res) => {
         });
 
     } catch (error) {
+
+        console.log("UPDATE ERROR:", error);
+
         res.status(500).json({
             message: "Failed to update expense",
             error: error.message
@@ -108,6 +156,10 @@ const updateExpense = async (req, res) => {
     }
 };
 
+
+// =========================
+// EXPORT
+// =========================
 
 module.exports = {
     createExpense,
